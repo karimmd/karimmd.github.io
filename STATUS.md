@@ -74,13 +74,19 @@ my-website/
 - Corrected entry #6 author order for **Probabilistic Optimization of Top-k Aggregation in Distributed Environments** so Karim is shown as second author.
 - Replaced former entry #12 (**DOLPHIN**) with **Traffic Flow Optimization for UAVs in Multi-Layer Information-Centric Software-Defined FANET**, following `publication.bib`, where Karim is also second author.
 
+### Role title and new publications (15 Oct 2026)
+- Role label changed to `Assistant Professor (Research)` in the hero and the Experience entry.
+- Added first-authored **LL-CEIoT** (IEEE TMC, 2026) and **Can We Trust Autonomous Agents?** (Future Internet 18(10):532, 2026) to the selected list.
+- Selected list now opens with TMC, Computer Science Review, CIC-SIoT (IoTJ), MTC-SBC (FGCS), then the new Future Internet paper; the remaining entries keep their previous order.
+- `publication.bib` gained `karim2026llceiot`, `karim2026cantrust` and `van2026fast` (Computing 108(9):130, 2026; not in the selected list because Karim is second author). DOIs were checked against Crossref.
+
 ---
 
 ## Current publication state
 
-- 14 selected papers are listed on the main page.
-- All 14 selected papers have DOI links.
-- 2 selected papers have dedicated page links right now: #2 and #7.
+- 16 selected papers are listed on the main page.
+- All 16 selected papers have DOI links.
+- 2 selected papers have dedicated page links right now: #2 and #10.
 - `publication.bib` is the source of truth for the paper metadata.
 - The live site currently matches the local `index.html`.
 
