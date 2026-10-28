@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies">
+  <meta property="og:title" content="Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies"/>
+  <meta property="og:description" content="A verifiable agent economy in which credentials, stake, reputation, constrained wallets, and geometric-mean receipt-conditioned settlement govern identity, behavior, and payment among autonomous AI agents."/>
+  <meta property="og:url" content="https://karimmd.github.io/paper-pages/karim2026cantrust/"/>
+  <meta property="og:image" content="https://karimmd.github.io/paper-pages/karim2026cantrust/static/images/cover.jpg"/>
+  <meta property="og:image:width" content="1430"/>
+  <meta property="og:image:height" content="728"/>
+  <meta name="twitter:title" content="Can We Trust Autonomous Agents?">
+  <meta name="twitter:description" content="A formal framework for verifiable agent economies: geometric-mean settlement, stake, reputation, and Sybil resistance for autonomous AI agents.">
+  <meta name="twitter:image" content="https://karimmd.github.io/paper-pages/karim2026cantrust/static/images/cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="verifiable agent economy, autonomous AI agents, autonomous payments, trust-asymmetric coordination, decentralized identity, mechanism design, blockchain">
+  <meta name="citation_title" content="Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies">
+  <meta name="citation_author" content="Karim, Md Monjurul">
+  <meta name="citation_author" content="Qu, Qiang">
+  <meta name="citation_journal_title" content="Future Internet">
+  <meta name="citation_volume" content="18">
+  <meta name="citation_issue" content="10">
+  <meta name="citation_firstpage" content="532">
+  <meta name="citation_publication_date" content="2026/10/01">
+  <meta name="citation_doi" content="10.3390/fi18100532">
+  <meta name="citation_pdf_url" content="https://karimmd.github.io/paper-pages/karim2026cantrust/static/pdfs/karim2026cantrust.pdf">
+  <link rel="canonical" href="https://karimmd.github.io/paper-pages/karim2026cantrust/">
+  <meta property="og:type" content="article"/>
+
+  <title>Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies</title>
+  <link rel="icon" type="image/x-icon" href="static/images/siat.jpg">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://karimmd.github.io/paper-pages/karim2026cantrust/#article",
+  "url": "https://karimmd.github.io/paper-pages/karim2026cantrust/",
+  "mainEntityOfPage": "https://karimmd.github.io/paper-pages/karim2026cantrust/",
+  "headline": "Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies",
+  "name": "Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies",
+  "description": "A verifiable agent economy in which credentials, stake, reputation, constrained wallets, and geometric-mean receipt-conditioned settlement govern identity, behavior, and payment among autonomous AI agents.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Md Monjurul Karim",
+      "url": "https://karimmd.github.io/",
+      "sameAs": [
+        "https://orcid.org/0000-0003-1753-065X"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Qiang Qu",
+      "sameAs": [
+        "https://orcid.org/0000-0001-5814-8460"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    }
+  ],
+  "datePublished": "2026-10-01",
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "10",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "18",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Future Internet",
+        "issn": "1999-5903",
+        "publisher": {
+          "@type": "Organization",
+          "name": "MDPI"
+        }
+      }
+    }
+  },
+  "pageStart": "532",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.3390/fi18100532"
+  },
+  "sameAs": "https://doi.org/10.3390/fi18100532",
+  "image": "https://karimmd.github.io/paper-pages/karim2026cantrust/static/images/cover.jpg",
+  "keywords": "verifiable agent economy, autonomous AI agents, autonomous payments, trust-asymmetric coordination, decentralized identity",
+  "inLanguage": "en",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true
+}
+  </script>
+
+  <style>
+    .teaser img { width: 100%; height: auto; border-radius: 6px; }
+    .teaser .image-name { margin-top: 10px; }
+    .image-gallery {
+      display: flex; justify-content: center; align-items: center;
+      flex-direction: column; margin-top: 20px; position: relative;
+    }
+    .image-container { position: relative; text-align: center; }
+    .image-gallery img { max-width: 100%; height: auto; border-radius: 5px; display: block; margin: 0 auto; }
+    .image-name { font-size: 16px; color: #333; margin-top: 10px; font-weight: bold; text-align: center; }
+    .gallery-count { font-size: 14px; color: #777; text-align: center; }
+    .arrow-left, .arrow-right {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+      color: #fff; padding: 12px; cursor: pointer; border: none;
+      border-radius: 50%; font-size: 24px; z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .arrow-left { left: -45px; }
+    .arrow-right { right: -45px; }
+    .arrow-left:hover, .arrow-right:hover {
+      background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,1));
+      transform: translateY(-50%) scale(1.1);
+    }
+    @media (max-width: 1100px) { .arrow-left { left: 4px; } .arrow-right { right: 4px; } }
+    .summary p, .summary li { text-align: justify; }
+    .summary h3 { margin-top: 1.5rem; }
+    .summary ul, .summary ol { margin: 0.6rem 0 1rem 1.5rem; }
+    .summary li { margin-bottom: 0.5rem; }
+    .formula { text-align: center; font-size: 1.25rem; margin: 1rem 0; font-family: Georgia, 'Times New Roman', serif; }
+    .cite-section { margin-top: 0.05rem !important; margin-bottom: 0.05rem !important; }
+    .cite-section h4 { font-weight: bold; margin-bottom: 0.3rem; margin-top: 1rem; }
+    .social-icons { display: flex; justify-content: center; align-items: center; margin: 15px auto; gap: 10px; }
+    .social-icons a {
+      display: inline-block; text-decoration: none; color: #fff;
+      width: 40px; height: 40px; border-radius: 5px; text-align: center;
+      line-height: 40px; transition: background-color 0.3s ease;
+    }
+    .social-icons a:hover { opacity: 0.9; }
+    .social-email    { background-color: #D44638 !important; }
+    .social-twitter  { background-color: #1DA1F2 !important; }
+    .social-linkedin { background-color: #0077B5 !important; }
+    .social-facebook { background-color: #1877F2 !important; }
+    .social-reddit   { background-color: #FF4500 !important; }
+    .social-mendeley { background-color: #2B7BB9 !important; }
+  </style>
+
+  <script>
+    const galleries = {
+      framework: [
+        { src: "static/images/fig01.png", name: "Fig. 1 Four analytical modes of digital economic coordination" },
+        { src: "static/images/fig02.png", name: "Fig. 2 The agentic economy stack" },
+        { src: "static/images/fig03.png", name: "Fig. 3 Trust-asymmetric coordination" },
+        { src: "static/images/fig04.png", name: "Fig. 4 Per-period mechanism flow" },
+        { src: "static/images/fig13.png", name: "Fig. 13 Research roadmap" }
+      ],
+      results: [
+        { src: "static/images/fig05.png", name: "Fig. 5 Welfare and continuation value" },
+        { src: "static/images/fig06.png", name: "Fig. 6 Residual exposure under geometric-mean and arithmetic-mean pricing" },
+        { src: "static/images/fig07.png", name: "Fig. 7 Delivery incentive compatibility and Sybil resistance" },
+        { src: "static/images/fig08.png", name: "Fig. 8 Welfare under five detection laws" },
+        { src: "static/images/fig09.png", name: "Fig. 9 Measured verification technology" },
+        { src: "static/images/fig10.png", name: "Fig. 10 Market thickness and deterrence" },
+        { src: "static/images/fig11.png", name: "Fig. 11 Learning-agent robustness" },
+        { src: "static/images/fig12.png", name: "Fig. 12 Theory-linked diagnostics" }
+      ]
+    };
+    const position = { framework: 0, results: 0 };
+
+    function showImage(key) {
+      const item = galleries[key][position[key]];
+      const img = document.getElementById(key + "Image");
+      img.src = item.src;
+      img.alt = item.name;
+      document.getElementById(key + "Name").textContent = item.name;
+      document.getElementById(key + "Count").textContent = (position[key] + 1) + " / " + galleries[key].length;
+    }
+    function step(key, delta) {
+      const n = galleries[key].length;
+      position[key] = (position[key] + delta + n) % n;
+      showImage(key);
+    }
+    window.addEventListener("load", function () {
+      showImage("framework");
+      showImage("results");
+    });
+  </script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies</h1><br>
+          <h2 class="subtitle"><a href="https://karimmd.github.io/" target="_blank">Md Monjurul Karim</a> and <a href="https://people.ucas.edu.cn/~qiang" target="_blank">Qiang Qu</a>*</h2>
+          <h2 class="subtitle">Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</h2>
+          <p><i>Future Internet</i>, 18(10), 532, 2026 &middot; Special Issue <a href="https://www.mdpi.com/journal/futureinternet/special_issues/60Q4R06Q7M" target="_blank" rel="noopener noreferrer">Agentic Web: Collaborative AI Agents for Decentralized Economies and Autonomous Systems</a></p>
+          <p>Autonomous AI Agents &middot; Verifiable Agent Economy &middot; Autonomous Payments &middot; Decentralized Identity</p>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="static/pdfs/karim2026cantrust.pdf" target="_blank"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                <span>PDF</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://doi.org/10.3390/fi18100532" target="_blank" rel="noopener noreferrer"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-link"></i></span>
+                <span>Publisher Page</span>
+                </a>
+              </span>
+            </div>
+
+            <div class="social-icons">
+              <a href="mailto:karim@siat.ac.cn?subject=Can%20We%20Trust%20Autonomous%20Agents%3F" title="Email" class="social-email">
+                <i class="fas fa-envelope-square" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://x.com/intent/post?text=Can%20We%20Trust%20Autonomous%20Agents%3F%20A%20Formal%20Framework%20for%20Verifiable%20Agent%20Economies&amp;url=https%3A%2F%2Fdoi.org%2F10.3390%2Ffi18100532"
+                 title="X" target="_blank" rel="noopener noreferrer" class="social-twitter">
+                <i class="fa-brands fa-twitter" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fdoi.org%2F10.3390%2Ffi18100532" title="LinkedIn" target="_blank" rel="noopener noreferrer" class="social-linkedin">
+                <i class="fab fa-linkedin-in" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://www.facebook.com/sharer.php?u=https://doi.org/10.3390/fi18100532" title="Facebook" target="_blank" rel="noopener noreferrer" class="social-facebook">
+                <i class="fab fa-facebook-square" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://www.reddit.com/submit?url=https://doi.org/10.3390/fi18100532" title="Reddit" target="_blank" rel="noopener noreferrer" class="social-reddit">
+                <i class="fab fa-reddit-square" style="font-size: 20px;"></i>
+              </a>
+              <a href="https://www.mendeley.com/import/?url=https://doi.org/10.3390/fi18100532" title="Mendeley" target="_blank" rel="noopener noreferrer" class="social-mendeley">
+                <i class="fab fa-mendeley" style="font-size: 20px;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overview figure -->
+<section class="section teaser" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <img src="static/images/cover.jpg" alt="Overview: delegation without verification, the verifiable mechanism M*, and its outcomes">
+    <div class="image-name">Delegation without verification leads to misdelivery, overpayment, and identity resets. The mechanism M* combines identity, stake, reputation, and authority limits with geometric-mean settlement.</div>
+  </div>
+</section>
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Autonomous AI agents discover services, negotiate, and settle payments. However, open agent markets lack reliable means to verify delivery, constrain delegated authority, and make identity renewal economically consequential. To address these failures, we formalize the verifiable agent economy, where evidence and programmable constraints govern identity, behavior, and payment. We introduce the agentic economy stack and formulate trust-asymmetric coordination through four requirements: delivery incentive compatibility, verifiable settlement, budget and authority safety, and Sybil resistance. To operationalize these requirements, we construct a blockchain-based mechanism combining verifiable credentials, stake, reputation, constrained wallets, and receipt-conditioned settlement. Within the class of receipt-conditioned payment rules, its geometric-mean payment rule minimizes worst-case multiplicative exposure to residual value uncertainty. The mechanism satisfies delivery incentive compatibility and Sybil resistance under explicit deterrence and identity-cost conditions, while its budget and authority guarantee is limited to actions routed through the enforcement path. Across five detection laws, numerical analysis identifies an interior verification-budget optimum. At their respective optima, our mechanism achieves 46% higher welfare than Verification-Only and raises honest delivery from 77% to 99%. A measured sampling-audit verifier shifts but preserves the optimum, while false positives and thin markets tighten participation and staking requirements.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Framework figures -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Framework</h2>
+    <div class="image-gallery">
+      <div class="image-container">
+        <img id="frameworkImage" alt="Framework figure">
+        <div class="image-name" id="frameworkName"></div>
+        <div class="gallery-count" id="frameworkCount"></div>
+      </div>
+      <button class="arrow-left" onclick="step('framework', -1)" aria-label="Previous figure">&#10094;</button>
+      <button class="arrow-right" onclick="step('framework', 1)" aria-label="Next figure">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Results figures -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Numerical Results</h2>
+    <div class="image-gallery">
+      <div class="image-container">
+        <img id="resultsImage" alt="Results figure">
+        <div class="image-name" id="resultsName"></div>
+        <div class="gallery-count" id="resultsCount"></div>
+      </div>
+      <button class="arrow-left" onclick="step('results', -1)" aria-label="Previous figure">&#10094;</button>
+      <button class="arrow-right" onclick="step('results', 1)" aria-label="Next figure">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Brief Summary -->
+<section class="section summary">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Brief Summary</h2>
+    <p><b>In one sentence:</b> Transactions between AI agents are hard to verify, and paying the geometric mean of the verified value range minimizes the worst-case loss for both buyer and seller.</p>
+
+    <h3 class="title is-5">The problem: delegating money before trust is verifiable</h3>
+    <p>AI agents are moving from doing work for people to spending money on their behalf: booking flights, negotiating services, and initiating payments. A principal who delegates such tasks struggles to confirm three things. Did the agent deliver at the agreed quality? Did it overpay? And what stops a penalized agent from adopting a new identity and starting over?</p>
+    <p>The paper illustrates the problem with a concrete case. A user asks a personal assistant agent to book a flight. The assistant selects a travel-service agent, negotiates a price, completes the payment, and the user receives a confirmation. The transaction looks successful, but the confirmation hides three possible failures:</p>
+    <ul>
+      <li><b>Misdelivery:</b> The travel-service agent books a worse cabin or flight than it promised. The confirmation proves that a ticket exists, not that it is the ticket the user requested.</li>
+      <li><b>Overpayment:</b> The assistant pays a premium for an unverifiable promise, such as a claimed best-price guarantee with no evidence behind it.</li>
+      <li><b>Strategic shirking:</b> A historically reliable service agent finds that the extra profit from cutting corners on one order exceeds the long-run loss from a damaged reputation, and defects on that order.</li>
+    </ul>
+    <p>None of these failures comes from weak agent reasoning. They arise because payment authority is handed over before identity, behavior, and delivery are reliably verifiable. The paper calls this class of problems <b>trust-asymmetric coordination</b>: the principal does not fully observe the agent's true capability, effort, or execution, so trust in the transaction is not something to assume.</p>
+
+    <h3 class="title is-5">Four requirements</h3>
+    <p>The paper models the problem as a repeated Bayesian game and states four requirements that hold jointly:</p>
+    <ol>
+      <li><b>Delivery incentive compatibility:</b> The long-run payoff from honest delivery exceeds the one-shot gain from cutting corners. Detection probability, stake slashing, and the continuation value of reputation jointly support this condition. In the flight case, the extra profit from issuing a worse ticket must be smaller than the slashed stake plus the lost future reputation.</li>
+      <li><b>Verifiable settlement:</b> Payment depends on whether delivery matches the agreed quality, not only on whether delivery occurred. Verification is costly: stronger verification narrows the residual uncertainty about value but costs more. A booking confirmation shows that a ticket was issued; checking the cabin class and price requires additional verification.</li>
+      <li><b>Budget and authority safety:</b> Actions taken through constrained wallets and permission gates stay within the budget and scope the principal sets. The assistant spends money, but not beyond the user's limit and not on items outside the user's authorization.</li>
+      <li><b>Sybil resistance:</b> Creating a new identity to reset reputation and escape penalties costs more than it gains. Without this condition, a poorly rated service agent simply re-registers and reputation loses its force.</li>
+    </ol>
+
+    <h3 class="title is-5">The mechanism and geometric-mean settlement</h3>
+    <p>The mechanism M* addresses the four requirements together. Credential-based admission binds identity, stake- and reputation-weighted matching selects service agents, constrained escrow controls the budget, and verification-conditioned settlement determines payment. The central element is the payment rule. When verification bounds the delivered value only to an interval [v<sub>min</sub>, v<sub>max</sub>], the mechanism pays the geometric mean:</p>
+    <p class="formula">P* = &radic;(v<sub>min</sub> &middot; v<sub>max</sub>)</p>
+    <p>After verification, the buyer knows only that the delivery is worth at least v<sub>min</sub> and at most v<sub>max</sub>. Paying v<sub>min</sub> shortchanges the seller, paying v<sub>max</sub> overcharges the buyer, and the arithmetic mean (v<sub>min</sub> + v<sub>max</sub>)/2 still leaves one side with a large worst-case deviation. The geometric mean equalizes the factor by which the buyer overpays and the factor by which the seller is underpaid, and this common factor is the smallest one any payment rule achieves.</p>
+    <p>The paper proves that, among all receipt-conditioned payment rules, geometric-mean pricing attains the minimal worst-case exposure bound &radic;s, where s = v<sub>max</sub>/v<sub>min</sub>, and that this bound is tight. In the flight case, if verification only establishes that the ticket is worth between 100 and 400, the geometric-mean price is 200. The buyer overpays by at most a factor of 2 and the seller is underpaid by at most a factor of 2. Paying the arithmetic mean of 250 instead exposes the buyer to an overpayment of up to 2.5 times and the seller to an underpayment of up to 1.6 times, so the largest deviation grows.</p>
+    <p>The analysis also states when each guarantee holds. Honest delivery is sequentially optimal when detection probability, stake, and reputation continuation value satisfy an explicit inequality. Identity renewal is unprofitable when identity-creation cost and stake are high enough. Budget safety covers only actions routed through the constrained wallet and permission gates.</p>
+
+    <h3 class="title is-5">Results</h3>
+    <p>The numerical analysis finds an interior optimum for the verification budget. Too little verification leaves high residual risk, while too much lets verification cost consume welfare. Near the optimum, the mechanism achieves <b>46% higher welfare</b> than Verification-Only and raises <b>honest delivery from 77% to 99%</b>. The interior optimum persists across five detection laws, a measured sampling-audit verifier, learning agents, and thin markets, although its location shifts with the verification technology.</p>
+
+    <h3 class="title is-5">Scope</h3>
+    <p>The paper is explicit about what lies outside its guarantees: misrepresentation at the quoting stage, the assistant agent's own incentives, collusion among agents, and the physical evidence chain of embodied agents. For example, a misinterpreted instruction or a prompt-injection attack is enough to steer a faithful assistant toward the wrong transaction. Budget safety caps how much the assistant spends, but it does not guarantee that the spending matches the principal's intent.</p>
+  </div>
+</section>
+
+<!-- Highlights -->
+<section class="section summary">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Highlights</h2>
+    <ol>
+      <li><b>Trust decomposed into four checkable constraints:</b> Rather than treating trustworthiness in general terms, the framework requires honest delivery, verifiable settlement, budget safety, and resistance to identity resets, and it states concrete conditions for each. The three failures in the flight case (misdelivery, overpayment, and strategic shirking) map to three distinct design targets: delivery incentives, verifiable settlement, and reputation continuation value. Deployers therefore see which guarantees the mechanism provides by construction and which ones depend on parameter calibration.</li>
+      <li><b>Exposure optimality of geometric-mean pricing:</b> When verification yields only a value interval, geometric-mean pricing simultaneously minimizes the buyer's worst-case overpayment and the seller's worst-case underpayment, with the tight bound &radic;s. The result is concise, provable, and tied directly to verification cost: stronger verification narrows the interval and shrinks exposure. Without knowing where the true value lies inside the interval, the rule picks the point that equalizes both sides' worst-case deviations, and that point is the geometric mean.</li>
+      <li><b>An interior verification budget:</b> Welfare first rises and then falls as the verification budget grows. Deployment therefore calls for calibrating verification to the verifier technology, market thickness, and false-positive rate rather than adding verification blindly. The measured sampling-audit verifier moves the optimum without removing it.</li>
+      <li><b>Explicit boundaries:</b> The paper does not claim to solve every problem. Quote-stage fraud, assistant-side bias, agent collusion, and physical-world evidence chains are listed as future work, including prompt injection against the personal assistant and coordinated price inflation among travel-service agents. Readers know which conclusions hold under which conditions and which questions remain open.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- Research Keywords -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Research Keywords</h2>
+    <ul style="font-size:1.05rem; line-height:1.8; list-style: disc; margin-left: 1.5rem;">
+      <li>Verifiable agent economy</li>
+      <li>Autonomous AI agents and autonomous payments</li>
+      <li>Trust-asymmetric coordination and mechanism design</li>
+      <li>Decentralized identity and Sybil resistance</li>
+      <li>Receipt-conditioned settlement and geometric-mean pricing</li>
+      <li>Blockchain-based escrow, stake, and reputation</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Cite This Paper -->
+<section class="section cite-section">
+  <div class="container is-max-desktop">
+    <div>
+      <div class="has-text-left">
+        <h2 class="title is-3 has-text-left">Cite This Paper</h2>
+        <h4>IEEE</h4>
+        <p>
+          M. M. Karim and Q. Qu, "Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies,"
+          <i>Future Internet</i>, vol. 18, no. 10, p. 532, 2026.
+          <a href="https://doi.org/10.3390/fi18100532" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/fi18100532</a>
+        </p>
+
+        <h4>APA</h4>
+        <p>
+          Karim, M. M., &amp; Qu, Q. (2026). Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies.
+          <i>Future Internet</i>, <i>18</i>(10), 532.
+          <a href="https://doi.org/10.3390/fi18100532" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/fi18100532</a>
+        </p>
+
+        <h4>BibTeX <a href="static/bib/karim2026cantrust.bib" download style="font-size:0.9rem; font-weight:normal;">(download .bib)</a></h4>
+        <pre style="background:#f5f5f5; padding:12px; border-radius:6px; font-size:0.9rem; overflow-x:auto;">@article{karim2026cantrust,
+  title={Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies},
+  author={Karim, Md Monjurul and Qu, Qiang},
+  journal={Future Internet},
+  volume={18},
+  number={10},
+  pages={532},
+  year={2026},
+  doi={10.3390/fi18100532},
+  publisher={MDPI}
+}</pre>
+
+        <p style="margin-top:12px;"><b>DOI:</b> <a href="https://doi.org/10.3390/fi18100532" target="_blank" rel="noopener noreferrer">10.3390/fi18100532</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer logo -->
+<section class="section">
+  <div class="container is-max-desktop" style="text-align: center;">
+    <a href="https://www.siat.ac.cn/" target="_blank" rel="noopener noreferrer">
+      <img src="static/images/siat.jpg" alt="SIAT" style="max-width:130px; border-radius: 5px;">
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>©2026 Md Monjurul Karim. Figures are from the open-access article, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://karimmd.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

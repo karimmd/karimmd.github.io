@@ -15,7 +15,8 @@ my-website/
 ├── publication.bib           <- Publication metadata source
 ├── paper-pages/              <- Dedicated paper microsites linked from the main page
 │   ├── karim2025ai/
-│   └── karim2026trust/
+│   ├── karim2026trust/
+│   └── karim2026cantrust/
 ├── README.md
 ├── LICENSE.md
 ├── STATUS.md
@@ -80,15 +81,40 @@ my-website/
 - Selected list now opens with TMC, Computer Science Review, CIC-SIoT (IoTJ), MTC-SBC (FGCS), then the new Future Internet paper; the remaining entries keep their previous order.
 - `publication.bib` gained `karim2026llceiot`, `karim2026cantrust` and `van2026fast` (Computing 108(9):130, 2026; not in the selected list because Karim is second author). DOIs were checked against Crossref.
 
+### Paper page: karim2026cantrust (28 Oct 2026)
+- Added `paper-pages/karim2026cantrust/` for **Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies** (Future Internet 18(10):532).
+- The summary and highlights are translated from the 分布式AI笔记 WeChat article (12 Oct 2026) without an on-page source note; the abstract and figure captions follow the published paper.
+- Figures were rendered from the final-proof vector PDFs and numbered as in the published article (CC BY 4.0); the cover image is the graphical overview.
+- Linked from selected publication entry #5 on the main page.
+
+### SEO and discoverability (28 Oct 2026)
+- Added `sitemap.xml` (homepage, three paper pages, CV) and `robots.txt` (points to the sitemap; asks crawlers to skip `karim2026trust/action/` and `STATUS.md`, which stay publicly reachable).
+- Homepage: descriptive title, canonical link, Open Graph tags, and `Person` JSON-LD linking ORCID, Scholar, DBLP, GitHub, and LinkedIn.
+- Every paper page has a canonical link, `og:type`, and `ScholarlyArticle` JSON-LD.
+- AI Agents page: replaced the template placeholder meta tags, added Google Scholar `citation_*` tags, fixed the placeholder email link, removed the broken Presentation button (its PDF never existed), repaired malformed citation markup, and completed the BibTeX.
+- Trust page: removed the hosted Elsevier PDF and its `citation_pdf_url` (the article is not open access).
+- Removed unused template files (demo videos, sample PDF, carousel/slider scripts, unused logos) and the jQuery/`index.js` includes that threw a console error; compressed the UCAS logo, the word cloud, and the new page's cover (now `cover.jpg`).
+- Gallery arrows and the citation block no longer cause horizontal scrolling on narrow screens.
+- Hosted the published CC BY PDFs of both Future Internet papers (`karim2025ai/static/pdfs/karim2025ai.pdf`, `karim2026cantrust/static/pdfs/karim2026cantrust.pdf`), added PDF buttons, pointed `citation_pdf_url` at them, and listed them in the sitemap. The Elsevier paper stays link-only.
+- Added GoatCounter analytics (`karimmd.goatcounter.com`) to all four pages; it does not count localhost visits.
+- Added the Google Search Console `google-site-verification` meta tag to the homepage. The URL-prefix property `https://karimmd.github.io/` exists in Search Console but is unverified until the tag is live.
+- Open: after deploy, verify in Search Console, submit `sitemap.xml`, request indexing for the paper pages, then import the property into Bing Webmaster Tools.
+
+### Open-access PDFs on the selected list (28 Oct 2026)
+- Checked every DOI's license via OpenAlex and the publisher pages; only open-access published versions are hosted. Closed-access papers stay DOI-only.
+- Added three entries to the selected list: **Transforming Data Annotation with AI Agents** (Future Internet 17(8):353, after AI Agents Meet Blockchain), **LLM-MalDetect** (IEEE Access 13, after Bitcoin Reimagined), and **Forwarding and Caching in Video Streaming over ICSDN** (Computer Networks 219, after Traffic Flow Optimization).
+- `[PDF]` links: Can We Trust Autonomous Agents?, Securing Decentralized Finance, Just-in-Time, AI Agents Meet Blockchain, Transforming Data Annotation, Bitcoin Reimagined, LLM-MalDetect, and the Computer Networks paper. New PDFs live in `assets/papers/` and are listed in the sitemap.
+- Also hosted: Bitcoin Reimagined (CC BY), Securing Decentralized Finance (CC BY-NC-ND; ScienceDirect still serves the journal pre-proof), and the Computer Networks paper (CC BY), fetched through Chrome with browser-harness after confirming each license on ScienceDirect.
+
 ---
 
 ## Current publication state
 
-- 16 selected papers are listed on the main page.
-- All 16 selected papers have DOI links.
-- 2 selected papers have dedicated page links right now: #2 and #10.
+- 19 selected papers are listed on the main page.
+- All 19 selected papers have DOI links; 8 also have hosted open-access PDFs.
+- 3 selected papers have dedicated page links right now: #2, #5, and #10.
 - `publication.bib` is the source of truth for the paper metadata.
-- The live site currently matches the local `index.html`.
+- Local changes from 28 Oct 2026 are not yet pushed.
 
 ---
 

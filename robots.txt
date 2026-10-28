@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /paper-pages/karim2026trust/action/
+Disallow: /STATUS.md
+
+Sitemap: https://karimmd.github.io/sitemap.xml

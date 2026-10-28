@@ -1,37 +1,124 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="DESCRIPTION META TAG">
-  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
-  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
-  <meta property="og:url" content="URL OF THE WEBSITE"/>
-  <meta property="og:image" content="static/image/your_banner_image.png" />
-  <meta property="og:image:width" content="1200"/>
-  <meta property="og:image:height" content="630"/>
-
-  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
-  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
-  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A survey of the integration of AI agents and blockchain for secure and scalable multi-agent collaboration: consensus, governance, DeFi, DAOs, privacy, and decentralized AI (Future Internet, 2025).">
+  <meta property="og:type" content="article"/>
+  <meta property="og:title" content="AI Agents Meet Blockchain: A Survey on Secure and Scalable Collaboration for Multi-Agents"/>
+  <meta property="og:description" content="How AI agents and blockchain reinforce each other for secure and scalable multi-agent collaboration, with a taxonomy, application scenarios, and open challenges."/>
+  <meta property="og:url" content="https://karimmd.github.io/paper-pages/karim2025ai/"/>
+  <meta property="og:image" content="https://karimmd.github.io/paper-pages/karim2025ai/static/images/graphic%20abs.png"/>
+  <meta property="og:image:width" content="670"/>
+  <meta property="og:image:height" content="613"/>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Agents Meet Blockchain: A Survey on Secure and Scalable Collaboration for Multi-Agents">
+  <meta name="twitter:description" content="A survey of AI agents and blockchain for secure and scalable multi-agent collaboration.">
+  <meta name="twitter:image" content="https://karimmd.github.io/paper-pages/karim2025ai/static/images/graphic%20abs.png">
+  <meta name="keywords" content="AI agent, blockchain, decentralized AI, large language model, multi-agent collaboration, Web3, survey">
+  <meta name="citation_title" content="AI Agents Meet Blockchain: A Survey on Secure and Scalable Collaboration for Multi-Agents">
+  <meta name="citation_author" content="Karim, Md Monjurul">
+  <meta name="citation_author" content="Van, Dong Hoang">
+  <meta name="citation_author" content="Khan, Sangeen">
+  <meta name="citation_author" content="Qu, Qiang">
+  <meta name="citation_author" content="Kholodov, Yaroslav">
+  <meta name="citation_journal_title" content="Future Internet">
+  <meta name="citation_volume" content="17">
+  <meta name="citation_issue" content="2">
+  <meta name="citation_firstpage" content="57">
+  <meta name="citation_publication_date" content="2025/02/02">
+  <meta name="citation_doi" content="10.3390/fi17020057">
+  <meta name="citation_pdf_url" content="https://karimmd.github.io/paper-pages/karim2025ai/static/pdfs/karim2025ai.pdf">
+  <link rel="canonical" href="https://karimmd.github.io/paper-pages/karim2025ai/">
 
   <title>AI Agents Meet Blockchain: A Survey on Secure and Scalable Collaboration for Multi-Agents</title>
   <link rel="icon" type="image/x-icon" href="static/images/siat.jpg">
-  
-  <!-- Bulma CSS -->
   <link rel="stylesheet" href="static/css/bulma.min.css">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
-  <!-- Academicons (if needed) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="static/css/index.css">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script defer src="static/js/fontawesome.all.min.js"></script>
-  <script src="static/js/index.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://karimmd.github.io/paper-pages/karim2025ai/#article",
+  "url": "https://karimmd.github.io/paper-pages/karim2025ai/",
+  "mainEntityOfPage": "https://karimmd.github.io/paper-pages/karim2025ai/",
+  "headline": "AI Agents Meet Blockchain: A Survey on Secure and Scalable Collaboration for Multi-Agents",
+  "name": "AI Agents Meet Blockchain: A Survey on Secure and Scalable Collaboration for Multi-Agents",
+  "description": "A survey of the integration of AI agents and blockchain for secure and scalable multi-agent collaboration.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Md Monjurul Karim",
+      "url": "https://karimmd.github.io/",
+      "sameAs": [
+        "https://orcid.org/0000-0003-1753-065X"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Dong Hoang Van"
+    },
+    {
+      "@type": "Person",
+      "name": "Sangeen Khan"
+    },
+    {
+      "@type": "Person",
+      "name": "Qiang Qu",
+      "sameAs": [
+        "https://orcid.org/0000-0001-5814-8460"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Yaroslav Kholodov"
+    }
+  ],
+  "datePublished": "2025-02-02",
+  "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "2",
+    "isPartOf": {
+      "@type": "PublicationVolume",
+      "volumeNumber": "17",
+      "isPartOf": {
+        "@type": "Periodical",
+        "name": "Future Internet",
+        "issn": "1999-5903",
+        "publisher": {
+          "@type": "Organization",
+          "name": "MDPI"
+        }
+      }
+    }
+  },
+  "pageStart": "57",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.3390/fi17020057"
+  },
+  "sameAs": "https://doi.org/10.3390/fi17020057",
+  "image": "https://karimmd.github.io/paper-pages/karim2025ai/static/images/graphic%20abs.png",
+  "keywords": "AI agent, blockchain, decentralized AI, large language model, multi-agent collaboration, Web3",
+  "inLanguage": "en",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true
+}
+  </script>
 
   <style>
     /* Custom Styles for Image Gallery */
@@ -178,6 +265,7 @@
   font-size: 18px;
 }
 
+    @media (max-width: 1100px) { .arrow-left { left: 4px; } .arrow-right { right: 4px; } }
   </style>
 
   <script>
@@ -296,31 +384,29 @@
           <div class="column has-text-centered">
             <div class="publication-links">
               <span class="link-block">
-                <a href="https://www.mdpi.com/1999-5903/17/2/57" target="_blank"
+                <a href="static/pdfs/karim2025ai.pdf" target="_blank"
                 class="external-link button is-normal is-rounded is-dark">
                 <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                <span>Full Text</span>
+                <span>PDF</span>
                 </a>
               </span>
               <span class="link-block">
-                <a href="static/pdf/karim2025ai.pdf" target="_blank"
+                <a href="https://doi.org/10.3390/fi17020057" target="_blank" rel="noopener noreferrer"
                 class="external-link button is-normal is-rounded is-dark">
                 <span class="icon"><i class="fas fa-link"></i></span>
-                <span>Presentation</span>
+                <span>Publisher Page</span>
                 </a>
               </span>
             </div>
 
             <div class="social-icons">
               <!-- Email -->
-              <a href="mailto:...?subject=..." title="Email" class="social-email">
+              <a href="mailto:karim@siat.ac.cn?subject=AI%20Agents%20Meet%20Blockchain" title="Email" class="social-email">
                 <i class="fas fa-envelope-square" style="font-size: 15px;"></i>
               </a>
               <!-- X (Twitter) -->
-              <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                          <a href="https://x.com/intent/post?text=AI%20Agents%20Meet%20Blockchain%3A%20A%20Survey%20on%20Secure%20and%20Scalable%20Collaboration%20for%20Multi-Agents&hashtags=mdpifutureinternet&url=https%3A%2F%2Fwww.mdpi.com%2F3164582&via=FutureInternet6"
             
-            <a href="https://x.com/intent/post?text=AI%20Agents%20Meet%20Blockchain%3A%20A%20Survey%20on%20Secure%20and%20Scalable%20Collaboration%20for%20Multi-Agents&hashtags=mdpifutureinternet&url=https%3A%2F%2Fwww.mdpi.com%2F3164582&via=FutureInternet6"
-             onclick="windowOpen(this.href,600,800); return false"
              target="_blank" rel="noopener noreferrer" class="social-twitter">
             <!-- Use the X icon from Font Awesome 6.4+ -->
             <i class="fa-brands fa-twitter" style="font-size: 15px;"></i>
@@ -408,11 +494,10 @@
 
 </section>
 
-<section class="section">
-<section class="section hero is-centered cite-section">
-  <div class="container is-max-desktop>
-    <div class="columns is-normal">
-      <div class="column is-four-fifths has-text-left">
+<section class="section cite-section">
+  <div class="container is-max-desktop">
+    <div>
+      <div class="has-text-left">
         <h2 class="title is-3 has-text-left">Cite Our Paper</h2>
         <div class="has-text-left">
         <h4>MDPI and ACS Style</h4>
@@ -455,14 +540,16 @@
           &emsp;journal={Future Internet},<br>
           &emsp;year={2025},<br>
           &emsp;volume={17},<br>
-          &emsp;number={2}<br>
+          &emsp;number={2},<br>
+          &emsp;pages={57},<br>
+          &emsp;doi={10.3390/fi17020057},<br>
+          &emsp;publisher={MDPI}<br>
           }
         </p>
       </div>
     </div>
     </div>
   </div>
-</section>
 </section>
 
 <!-- Useful Links Section>
@@ -573,5 +660,6 @@
 </footer>
 
 
+<script data-goatcounter="https://karimmd.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
