@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LL-CEIoT is a multi-tier cloud-edge framework that runs lightweight, quantized LLMs for IoT tasks by jointly optimizing batch scheduling and quantization-aware layer placement (IEEE Transactions on Mobile Computing, 2026).">
+  <meta property="og:title" content="LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things"/>
+  <meta property="og:description" content="A multi-tier cloud-edge framework that runs lightweight, quantized LLMs for IoT tasks through value-density batch scheduling and quantization-aware layer placement."/>
+  <meta property="og:url" content="https://karimmd.github.io/paper-pages/karim2026llceiot/"/>
+  <meta property="og:image" content="https://karimmd.github.io/paper-pages/karim2026llceiot/static/images/fig01.png"/>
+  <meta property="og:image:width" content="1600"/>
+  <meta property="og:image:height" content="1365"/>
+  <meta property="og:type" content="article"/>
+  <meta name="twitter:title" content="LL-CEIoT: Lightweight LLMs on Cloud-Edge IoT">
+  <meta name="twitter:description" content="Quantization-aware layer placement and value-density batch scheduling for running lightweight LLMs across cloud and edge tiers in IoT (IEEE TMC, 2026).">
+  <meta name="twitter:image" content="https://karimmd.github.io/paper-pages/karim2026llceiot/static/images/fig01.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="keywords" content="LL-CEIoT, lightweight LLM, cloud-edge collaboration, Internet of Things, edge inference, quantization-aware placement, task scheduling, batch scheduling, MINLP, IEEE Transactions on Mobile Computing">
+  <meta name="citation_title" content="LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things">
+  <meta name="citation_author" content="Karim, Md Monjurul">
+  <meta name="citation_author" content="Khan, Sangeen">
+  <meta name="citation_author" content="Qu, Qiang">
+  <meta name="citation_journal_title" content="IEEE Transactions on Mobile Computing">
+  <meta name="citation_firstpage" content="1">
+  <meta name="citation_lastpage" content="15">
+  <meta name="citation_publication_date" content="2026/09/24">
+  <meta name="citation_doi" content="10.1109/TMC.2026.3737299">
+  <meta name="citation_issn" content="1536-1233">
+  <link rel="canonical" href="https://karimmd.github.io/paper-pages/karim2026llceiot/">
+
+  <title>LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things</title>
+  <link rel="icon" type="image/x-icon" href="static/images/siat.jpg">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://karimmd.github.io/paper-pages/karim2026llceiot/#article",
+  "url": "https://karimmd.github.io/paper-pages/karim2026llceiot/",
+  "mainEntityOfPage": "https://karimmd.github.io/paper-pages/karim2026llceiot/",
+  "headline": "LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things",
+  "name": "LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things",
+  "description": "A multi-tier cloud-edge framework that runs lightweight, quantized LLMs for IoT tasks by jointly optimizing batch scheduling and quantization-aware layer placement.",
+  "abstract": "The memory footprint and computational intensity of Large Language Models (LLMs) present a fundamental mismatch with the limited processing power and strict energy budgets of Internet of Things (IoT) devices. Collaborative Cloud-Edge (CE) computing offers a viable solution by bridging the cloud's superior computational resources with the edge's proximity to data sources for low-latency inference. However, effectively leveraging this architecture remains challenging, as it requires coordinated management of dynamic task batching and the placement of quantized model layers across heterogeneous nodes. To address this challenge, this paper proposes LL-CEIoT, a multi-tier cloud-edge collaborative framework that jointly optimizes lightweight LLM execution for IoT tasks. The framework incorporates quantization-aware LLM layer placement and formulates joint task batching and scheduling as a multi-objective mixed-integer non-linear programming (MINLP) problem. To support efficient online orchestration under resource constraints, a two-stage heuristic is developed that combines value density-based batch scheduling with a dynamic programming strategy for quantization-aware layer placement. Extensive experiments on a realistic cloud-edge testbed driven by IoT traffic traces demonstrate that LL-CEIoT reduces inference latency by up to 80% and improves throughput by up to 40% compared to state-of-the-art baselines, while maintaining scalability across heterogeneous devices.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Md Monjurul Karim",
+      "url": "https://karimmd.github.io/",
+      "sameAs": [
+        "https://orcid.org/0000-0003-1753-065X"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Sangeen Khan",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Qiang Qu",
+      "sameAs": [
+        "https://orcid.org/0000-0001-5814-8460"
+      ],
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences",
+        "url": "https://www.siat.ac.cn/"
+      }
+    }
+  ],
+  "datePublished": "2026-09-24",
+  "isPartOf": {
+    "@type": "Periodical",
+    "name": "IEEE Transactions on Mobile Computing",
+    "issn": ["1536-1233", "1558-0660"],
+    "publisher": {
+      "@type": "Organization",
+      "name": "IEEE"
+    }
+  },
+  "pagination": "1-15",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.1109/TMC.2026.3737299"
+  },
+  "sameAs": "https://doi.org/10.1109/TMC.2026.3737299",
+  "image": "https://karimmd.github.io/paper-pages/karim2026llceiot/static/images/fig01.png",
+  "keywords": "cloud-edge collaboration, Internet of Things, lightweight large language models, quantization-aware placement, task scheduling",
+  "inLanguage": "en",
+  "isBasedOn": "https://github.com/karimmd/LL-CEIoT"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://karimmd.github.io/paper-pages/karim2026llceiot/#questions",
+  "url": "https://karimmd.github.io/paper-pages/karim2026llceiot/",
+  "about": {
+    "@id": "https://karimmd.github.io/paper-pages/karim2026llceiot/#article"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you run large language models on IoT devices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LL-CEIoT (IEEE Transactions on Mobile Computing, 2026) runs LLMs for IoT by splitting the work between a cloud tier that hosts a full-size model and an edge tier that hosts lightweight, quantized models, so IoT devices send requests instead of holding a model themselves. In the LL-CEIoT testbed, Mistral-7B runs in the cloud on an RTX 2080 Ti, and TinyLlama-1.1B runs on five edge servers with 5 GB Quadro P2200 GPUs, where its 4-bit version occupies under 1 GB. LL-CEIoT jointly decides which tier serves each task and which node hosts each quantized model layer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does LL-CEIoT decide whether a task runs at the edge or in the cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LL-CEIoT ranks incoming tasks by value density, defined as a task's priority divided by the time between its arrival and its deadline, and schedules them in batches to the edge tier (TinyLlama-1.1B) or the cloud tier (Mistral-7B) under compute, memory, and bandwidth constraints. In LL-CEIoT, a new batch preempts a running batch of lower criticality only when the total value density of the new batch is at least a fixed multiple, greater than one, of the total value density of the running batch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is quantization-aware layer placement in LL-CEIoT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In LL-CEIoT, quantization-aware layer placement treats the bit-width of each model layer (4, 8, or 16 bits) as an input to the choice of which compute node hosts that layer, rather than as a separate preprocessing step. A dynamic program assigns layers to nodes using their compute and memory costs after quantization; feed-forward (FFN) layers receive lower precision, attention layers keep higher precision, and embedding layers stay at 16 bits. In the LL-CEIoT ablation, replacing this adaptive bit-width selection with a fixed 8-bit profile lowers the task completion rate by 5.1 percentage points on average."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does LL-CEIoT compare with Edge-LLM and FineInfer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On a cloud-edge testbed of physical servers driven by MedBIoT IoT traffic traces, LL-CEIoT completes 92% of the most complex tasks, compared with 71% for Edge-LLM and 82% for FineInfer. With ten IoT devices over a 300 s window, LL-CEIoT consumes 24.2 kJ of energy, compared with 35.3 kJ for Edge-LLM and 37.9 kJ for FineInfer. LL-CEIoT also uses less GPU memory: 3.4 GB at the edge with five edge servers (Edge-LLM 4.6 GB, FineInfer 5.0 GB) and 4.4 GB in the cloud (Edge-LLM 6.8 GB, FineInfer 9.1 GB)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How close to optimal is the LL-CEIoT scheduling heuristic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LL-CEIoT formulates joint task batching, scheduling, and layer placement as a multi-objective mixed-integer nonlinear program (MINLP) that minimizes batch delay, communication overhead, and energy, and it solves the problem online with a two-stage polynomial-time heuristic. On small instances that the SCIP solver solves exactly, the LL-CEIoT heuristic is on average 1.04% away from the optimum and runs 351 times faster (0.15 ms versus 60.1 ms)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does LL-CEIoT scale with the number of edge servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the LL-CEIoT experiments, task completion time falls from about 290 s with one edge server to about 65 s with five edge servers, a 77% reduction. With five edge servers, Edge-LLM needs about 120 s and FineInfer about 155 s for the same workload."
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+    .teaser img { width: 100%; max-width: 760px; height: auto; border-radius: 6px; display: block; margin: 0 auto; }
+    .teaser .image-name, .figure-block .image-name { margin-top: 10px; }
+    .figure-block img { max-width: 100%; width: 640px; height: auto; display: block; margin: 1rem auto 0; }
+    .image-gallery {
+      display: flex; justify-content: center; align-items: center;
+      flex-direction: column; margin-top: 20px; position: relative;
+    }
+    .image-container { position: relative; text-align: center; }
+    .image-gallery img { max-width: 100%; width: 720px; height: auto; border-radius: 5px; display: block; margin: 0 auto; }
+    .image-name { font-size: 16px; color: #333; margin-top: 10px; font-weight: bold; text-align: center; }
+    .gallery-count { font-size: 14px; color: #777; text-align: center; }
+    .arrow-left, .arrow-right {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: linear-gradient(135deg, rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+      color: #fff; padding: 12px; cursor: pointer; border: none;
+      border-radius: 50%; font-size: 24px; z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .arrow-left { left: -45px; }
+    .arrow-right { right: -45px; }
+    .arrow-left:hover, .arrow-right:hover {
+      background: linear-gradient(135deg, rgba(0,0,0,0.8), rgba(0,0,0,1));
+      transform: translateY(-50%) scale(1.1);
+    }
+    @media (max-width: 1100px) { .arrow-left { left: 4px; } .arrow-right { right: 4px; } }
+    .summary p, .summary li { text-align: justify; }
+    .summary h3 { margin-top: 1.5rem; }
+    .summary ul, .summary ol { margin: 0.6rem 0 1rem 1.5rem; }
+    .summary li { margin-bottom: 0.5rem; }
+    .tagline { text-align: center; font-size: 1.15rem; margin-bottom: 1.25rem; }
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 768px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-tile { border-top: 4px solid #9c1b34; background: #fafafa; border-radius: 4px; padding: 14px 12px; text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: 700; color: #222; line-height: 1.1; }
+    .stat-label { font-size: 0.85rem; color: #555; margin-top: 6px; }
+    .summary .lead { font-size: 1.12rem; }
+    .fig-note { max-width: 760px; margin: 0.5rem auto 0; color: #555; text-align: justify; }
+    .decision-cards { margin-top: 0.5rem; }
+    .decision { height: 100%; border-top: 4px solid #9c1b34; }
+    .decision h3 { margin-top: 0.2rem !important; margin-bottom: 0.6rem !important; }
+    .decision p + p { margin-top: 0.6rem; }
+    .summary .decision p, .fig-note { text-align: left; }
+    .decision-step { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9c1b34; }
+    .highlight { display: flex; gap: 16px; align-items: flex-start; margin-top: 1.25rem; }
+    .highlight-num { flex: 0 0 40px; height: 40px; border-radius: 50%; background: #9c1b34; color: #fff; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+    .highlight h3 { margin: 0 0 0.4rem 0 !important; }
+    .results-table { margin: 1rem auto; }
+    .results-table td, .results-table th { text-align: center !important; }
+    .cite-section { margin-top: 0.05rem !important; margin-bottom: 0.05rem !important; }
+    .cite-section h4 { font-weight: bold; margin-bottom: 0.3rem; margin-top: 1rem; }
+    .social-icons { display: flex; justify-content: center; align-items: center; margin: 15px auto; gap: 10px; }
+    .social-icons a {
+      display: inline-block; text-decoration: none; color: #fff;
+      width: 40px; height: 40px; border-radius: 5px; text-align: center;
+      line-height: 40px; transition: background-color 0.3s ease;
+    }
+    .social-icons a:hover { opacity: 0.9; }
+    .social-email    { background-color: #D44638 !important; }
+    .social-twitter  { background-color: #1DA1F2 !important; }
+    .social-linkedin { background-color: #0077B5 !important; }
+    .social-facebook { background-color: #1877F2 !important; }
+    .social-reddit   { background-color: #FF4500 !important; }
+    .social-mendeley { background-color: #2B7BB9 !important; }
+    .qa-section .qa-item + .qa-item { margin-top: 1.5rem; }
+    .qa-section .qa-item h3 { margin-top: 0 !important; margin-bottom: 0.5rem !important; }
+    .qa-section .qa-item p { text-align: justify; }
+    @media (max-width: 768px) { .qa-section .qa-item p { text-align: left; } }
+  </style>
+
+  <script>
+    const galleries = {
+      results: [
+        { src: "static/images/fig03a.png", name: "Fig. 3(a) Inference latency with TinyLlama-1.1B" },
+        { src: "static/images/fig03b.png", name: "Fig. 3(b) Inference latency with Mistral-7B" },
+        { src: "static/images/fig04a.png", name: "Fig. 4(a) Throughput with TinyLlama-1.1B" },
+        { src: "static/images/fig04b.png", name: "Fig. 4(b) Throughput with Mistral-7B" },
+        { src: "static/images/fig05a.png", name: "Fig. 5(a) GPU memory on the edge tier (TinyLlama-1.1B)" },
+        { src: "static/images/fig05b.png", name: "Fig. 5(b) GPU memory on the cloud tier (Mistral-7B)" },
+        { src: "static/images/fig06a.png", name: "Fig. 6(a) Task completion time" },
+        { src: "static/images/fig06b.png", name: "Fig. 6(b) Task completion rate" },
+        { src: "static/images/fig07a.png", name: "Fig. 7(a) Energy consumption" },
+        { src: "static/images/fig07b.png", name: "Fig. 7(b) Response time of IoT devices" },
+        { src: "static/images/fig08a.png", name: "Fig. 8(a) Ablation: task completion rate over 30 replications" },
+        { src: "static/images/fig08b.png", name: "Fig. 8(b) Sensitivity of the weighted objective to the weights" },
+        { src: "static/images/fig09a.png", name: "Fig. 9(a) Stress test: deadline-miss rate versus edge load" },
+        { src: "static/images/fig09b.png", name: "Fig. 9(b) Stress test: p99 response time versus edge load" }
+      ]
+    };
+    const position = { results: 0 };
+
+    function showImage(key) {
+      const item = galleries[key][position[key]];
+      const img = document.getElementById(key + "Image");
+      img.src = item.src;
+      img.alt = item.name;
+      document.getElementById(key + "Name").textContent = item.name;
+      document.getElementById(key + "Count").textContent = (position[key] + 1) + " / " + galleries[key].length;
+    }
+    function step(key, delta) {
+      const n = galleries[key].length;
+      position[key] = (position[key] + delta + n) % n;
+      showImage(key);
+    }
+    window.addEventListener("load", function () {
+      showImage("results");
+    });
+  </script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things</h1><br>
+          <h2 class="subtitle"><a href="https://karimmd.github.io/" target="_blank">Md Monjurul Karim</a>, Sangeen Khan, and <a href="https://people.ucas.edu.cn/~qiang" target="_blank">Qiang Qu</a>*</h2>
+          <h2 class="subtitle">Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences</h2>
+          <p><i>IEEE Transactions on Mobile Computing</i>, 2026</p>
+          <p>Lightweight LLMs &middot; Cloud-Edge Collaboration &middot; Internet of Things &middot; Quantization-Aware Placement &middot; Task Scheduling</p>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="https://doi.org/10.1109/TMC.2026.3737299" target="_blank" rel="noopener noreferrer"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-link"></i></span>
+                <span>IEEE Xplore</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/karimmd/LL-CEIoT" target="_blank" rel="noopener noreferrer"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span>
+                <span>Code</span>
+                </a>
+              </span>
+            </div>
+
+            <div class="social-icons">
+              <a href="mailto:karim@siat.ac.cn?subject=LL-CEIoT%20(IEEE%20TMC)" title="Email" class="social-email">
+                <i class="fas fa-envelope-square" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://x.com/intent/post?text=LL-CEIoT%3A%20Lightweight%20LLM-Based%20Collaborative%20Cloud-Edge%20Computing%20for%20Internet%20of%20Things&amp;url=https%3A%2F%2Fkarimmd.github.io%2Fpaper-pages%2Fkarim2026llceiot%2F"
+                 title="X" target="_blank" rel="noopener noreferrer" class="social-twitter">
+                <i class="fa-brands fa-twitter" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fkarimmd.github.io%2Fpaper-pages%2Fkarim2026llceiot%2F" title="LinkedIn" target="_blank" rel="noopener noreferrer" class="social-linkedin">
+                <i class="fab fa-linkedin-in" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fkarimmd.github.io%2Fpaper-pages%2Fkarim2026llceiot%2F" title="Facebook" target="_blank" rel="noopener noreferrer" class="social-facebook">
+                <i class="fab fa-facebook-square" style="font-size: 15px;"></i>
+              </a>
+              <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fkarimmd.github.io%2Fpaper-pages%2Fkarim2026llceiot%2F" title="Reddit" target="_blank" rel="noopener noreferrer" class="social-reddit">
+                <i class="fab fa-reddit-square" style="font-size: 20px;"></i>
+              </a>
+              <a href="https://www.mendeley.com/import/?url=https://doi.org/10.1109/TMC.2026.3737299" title="Mendeley" target="_blank" rel="noopener noreferrer" class="social-mendeley">
+                <i class="fab fa-mendeley" style="font-size: 20px;"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Headline numbers -->
+<section class="section" style="padding-top: 0.5rem; padding-bottom: 1.5rem;">
+  <div class="container is-max-desktop">
+    <p class="tagline"><b>The idea in one line:</b> Quantization-aware layer placement and dynamic batch scheduling work together, so LLMs run efficiently at the IoT edge.</p>
+    <div class="stat-row">
+      <div class="stat-tile"><div class="stat-value">77%</div><div class="stat-label">shorter task completion time as edge servers scale from 1 to 5</div></div>
+      <div class="stat-tile"><div class="stat-value">92%</div><div class="stat-label">completion rate on the most complex tasks (Edge-LLM 71%, FineInfer 82%)</div></div>
+      <div class="stat-tile"><div class="stat-value">1.04%</div><div class="stat-label">average gap to the exact optimum on small instances</div></div>
+      <div class="stat-tile"><div class="stat-value">351&times;</div><div class="stat-label">faster than solving the problem exactly with SCIP</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Why it matters -->
+<section class="section summary" style="padding-top: 1rem;">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Why It Matters</h2>
+    <p class="lead">LLMs are powerful, but memory needs of tens of gigabytes put them out of reach for IoT devices with little compute. Run the model in the cloud, and the round trip is too slow for industrial control or autonomous driving, which do not wait. Run it only at the edge, and there is not enough compute. Is there a way for the cloud and the edge to split the work, keeping responses fast while holding energy in check?</p>
+    <p>LL-CEIoT answers with two moves that work together: <b>quantization-aware placement of model layers</b> and <b>dynamic batch scheduling of tasks</b>. On a real cloud-edge testbed, the paper reports up to 80% lower inference latency and up to 40% higher throughput than state-of-the-art baselines, a scalable, low-energy path for bringing LLMs into IoT.</p>
+
+    <h3 class="title is-5">The core tension</h3>
+    <p>The compute and memory demands of LLMs are fundamentally mismatched with the processing power, memory, and energy budgets of IoT devices. Existing solutions address only half of the problem. Some compress the model and ignore scheduling; others optimize scheduling but ignore how quantization changes where a model fits.</p>
+  </div>
+</section>
+
+<!-- Overview figure -->
+<section class="section teaser" style="padding-top: 0;">
+  <div class="container is-max-desktop">
+    <img src="static/images/fig01.png" alt="LL-CEIoT architecture: cloud tier with full LLMs, edge tier with lightweight quantized LLMs, and IoT devices sending requests">
+    <div class="image-name">Fig. 1 The three tiers of LL-CEIoT</div>
+    <p class="fig-note">The cloud runs full-size LLMs (Llama, BERT). The edge runs quantized lightweight models (TinyLlama, TinyBERT) with four modules: batch scheduling, adaptive quantization, LLM inference, and resource allocation. IoT devices at the bottom send different requests (decision making, device control, data syncing, health monitoring). Tasks travel up from the devices to the edge and the cloud, and models and parameters travel down from the cloud to the edge.</p>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section summary">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">How It Works: Two Decisions</h2>
+    <p>LL-CEIoT splits the problem into two layers of decisions and solves them in sequence.</p>
+    <div class="columns decision-cards">
+      <div class="column">
+        <div class="box decision">
+          <p class="decision-step">Decision 1</p>
+          <h3 class="title is-5">Where does each task run?</h3>
+          <p>Every task arrives with a deadline, a priority, and a data volume. The scheduler ranks tasks by <b>value density</b> (priority divided by the time left until the deadline). Based on each task's compute demand, memory footprint, and network bandwidth, it then sends the task either to a lightweight model at the edge (TinyLlama-1.1B) or to a full-size model in the cloud (Mistral-7B).</p>
+          <p>When a new batch has a much higher value density than the batch already running, the scheduler <b>preempts</b>: low-priority tasks step aside until the urgent batch finishes.</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="box decision">
+          <p class="decision-step">Decision 2</p>
+          <h3 class="title is-5">Where does each model layer run?</h3>
+          <p>Once a node is chosen, a <b>dynamic program</b> assigns each LLM layer to a specific compute node. It accounts for every layer's compute and memory after quantization and keeps adjacent layers on the same node where possible, which cuts traffic between nodes.</p>
+          <p>Bit-widths are not one size fits all. Each layer type has its own minimum precision, and the large feed-forward (FFN) blocks are compressed to 4-bit, saving as much memory as possible while the accuracy loss stays within what each task tolerates.</p>
+        </div>
+      </div>
+    </div>
+    <p>Behind both decisions sits one formal model: a multi-objective mixed-integer nonlinear program (MINLP) that jointly minimizes inference latency, communication overhead, and energy. Solving it exactly at runtime is far too slow, so the two-stage heuristic above completes scheduling and placement in polynomial time, and experiments confirm that it lands close to the optimum.</p>
+    <div class="figure-block">
+      <img src="static/images/fig02.png" alt="Multi-tier dynamic batch scheduling pipeline across pre-stage routing and quantization selection">
+      <div class="image-name">Fig. 2 Multi-tier dynamic batch scheduling pipeline across pre-stage routing and quantization selection</div>
+    </div>
+  </div>
+</section>
+
+<!-- Highlights -->
+<section class="section summary hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Three Highlights</h2>
+    <div class="highlight">
+      <div class="highlight-num">1</div>
+      <div>
+        <h3 class="title is-5">Quantization is tied to placement</h3>
+        <p>Quantization is not a separate preprocessing step. Each layer's bit-width is an input to the placement decision: low-precision layers take less memory and fit more flexibly onto edge nodes that are short on resources. Compared with a fixed 8-bit scheme, this adaptive quantization raises the task completion rate by 5.1 percentage points on average.</p>
+      </div>
+    </div>
+    <div class="highlight">
+      <div class="highlight-num">2</div>
+      <div>
+        <h3 class="title is-5">Fast enough for online scheduling</h3>
+        <p>Instead of forcing a solution to the full MINLP, the paper decouples it into greedy scheduling followed by dynamic-programming placement, keeping the complexity polynomial. On small instances that the SCIP solver solves exactly, the two-stage heuristic is on average only 1.04% away from the optimum while running 351 times faster (0.15 ms versus 60.1 ms), well within the real-time needs of online scheduling.</p>
+      </div>
+    </div>
+    <div class="highlight">
+      <div class="highlight-num">3</div>
+      <div>
+        <h3 class="title is-5">A real testbed, not only simulation</h3>
+        <p>The three-tier system runs on physical machines: Mistral-7B in the cloud on an RTX 2080 Ti, five edge servers with Quadro P2200 GPUs running TinyLlama-1.1B, and ten Docker containers emulating IoT devices. Network conditions (1 to 50 Mbps, 12.5 to 75 ms) come from the real MedBIoT IoT traffic dataset. The code is open on <a href="https://github.com/karimmd/LL-CEIoT" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Key results -->
+<section class="section summary">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Experimental Results</h2>
+    <p>LL-CEIoT is compared with two published systems, FineInfer and Edge-LLM.</p>
+    <table class="table is-bordered is-narrow results-table">
+      <thead>
+        <tr><th>Measure (setting)</th><th>LL-CEIoT</th><th>Edge-LLM</th><th>FineInfer</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Task completion time, 1 edge server</td><td>290 s</td><td>320 s</td><td>480 s</td></tr>
+        <tr><td>Task completion time, 5 edge servers</td><td>65 s</td><td>120 s</td><td>155 s</td></tr>
+        <tr><td>Completion rate, most complex tasks</td><td>92%</td><td>71%</td><td>82%</td></tr>
+        <tr><td>Energy, 10 IoT devices (300 s window)</td><td>24.2 kJ</td><td>35.3 kJ</td><td>37.9 kJ</td></tr>
+        <tr><td>Edge GPU memory, 5 edge servers</td><td>3.4 GB</td><td>4.6 GB</td><td>5.0 GB</td></tr>
+        <tr><td>Cloud GPU memory (Mistral-7B)</td><td>4.4 GB</td><td>6.8 GB</td><td>9.1 GB</td></tr>
+      </tbody>
+    </table>
+    <p>At ten devices, LL-CEIoT uses about 31% less energy than Edge-LLM and 36% less than FineInfer. Under deliberate overload, value-density scheduling with preemption keeps the deadline-miss rate of latency-critical tasks below that of first-come, first-served scheduling, and adaptive quantization beats a fixed 8-bit profile near saturation. Browse all result figures below.</p>
+    <div class="image-gallery">
+      <div class="image-container">
+        <img id="resultsImage" alt="Results figure">
+        <div class="image-name" id="resultsName"></div>
+        <div class="gallery-count" id="resultsCount"></div>
+      </div>
+      <button class="arrow-left" onclick="step('results', -1)" aria-label="Previous figure">&#10094;</button>
+      <button class="arrow-right" onclick="step('results', 1)" aria-label="Next figure">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<!-- Questions This Paper Answers -->
+<section class="section qa-section" id="questions">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Questions This Paper Answers</h2>
+    <div class="qa-item">
+      <h3 class="title is-5">How do you run large language models on IoT devices?</h3>
+      <p>LL-CEIoT (IEEE Transactions on Mobile Computing, 2026) runs LLMs for IoT by splitting the work between a cloud tier that hosts a full-size model and an edge tier that hosts lightweight, quantized models, so IoT devices send requests instead of holding a model themselves. In the LL-CEIoT testbed, Mistral-7B runs in the cloud on an RTX 2080 Ti, and TinyLlama-1.1B runs on five edge servers with 5 GB Quadro P2200 GPUs, where its 4-bit version occupies under 1 GB. LL-CEIoT jointly decides which tier serves each task and which node hosts each quantized model layer.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">How does LL-CEIoT decide whether a task runs at the edge or in the cloud?</h3>
+      <p>LL-CEIoT ranks incoming tasks by value density, defined as a task's priority divided by the time between its arrival and its deadline, and schedules them in batches to the edge tier (TinyLlama-1.1B) or the cloud tier (Mistral-7B) under compute, memory, and bandwidth constraints. In LL-CEIoT, a new batch preempts a running batch of lower criticality only when the total value density of the new batch is at least a fixed multiple, greater than one, of the total value density of the running batch.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">What is quantization-aware layer placement in LL-CEIoT?</h3>
+      <p>In LL-CEIoT, quantization-aware layer placement treats the bit-width of each model layer (4, 8, or 16 bits) as an input to the choice of which compute node hosts that layer, rather than as a separate preprocessing step. A dynamic program assigns layers to nodes using their compute and memory costs after quantization; feed-forward (FFN) layers receive lower precision, attention layers keep higher precision, and embedding layers stay at 16 bits. In the LL-CEIoT ablation, replacing this adaptive bit-width selection with a fixed 8-bit profile lowers the task completion rate by 5.1 percentage points on average.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">How does LL-CEIoT compare with Edge-LLM and FineInfer?</h3>
+      <p>On a cloud-edge testbed of physical servers driven by MedBIoT IoT traffic traces, LL-CEIoT completes 92% of the most complex tasks, compared with 71% for Edge-LLM and 82% for FineInfer. With ten IoT devices over a 300 s window, LL-CEIoT consumes 24.2 kJ of energy, compared with 35.3 kJ for Edge-LLM and 37.9 kJ for FineInfer. LL-CEIoT also uses less GPU memory: 3.4 GB at the edge with five edge servers (Edge-LLM 4.6 GB, FineInfer 5.0 GB) and 4.4 GB in the cloud (Edge-LLM 6.8 GB, FineInfer 9.1 GB).</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">How close to optimal is the LL-CEIoT scheduling heuristic?</h3>
+      <p>LL-CEIoT formulates joint task batching, scheduling, and layer placement as a multi-objective mixed-integer nonlinear program (MINLP) that minimizes batch delay, communication overhead, and energy, and it solves the problem online with a two-stage polynomial-time heuristic. On small instances that the SCIP solver solves exactly, the LL-CEIoT heuristic is on average 1.04% away from the optimum and runs 351 times faster (0.15 ms versus 60.1 ms).</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">How does LL-CEIoT scale with the number of edge servers?</h3>
+      <p>In the LL-CEIoT experiments, task completion time falls from about 290 s with one edge server to about 65 s with five edge servers, a 77% reduction. With five edge servers, Edge-LLM needs about 120 s and FineInfer about 155 s for the same workload.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Paper abstract -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>The memory footprint and computational intensity of Large Language Models (LLMs) present a fundamental mismatch with the limited processing power and strict energy budgets of Internet of Things (IoT) devices. Collaborative Cloud-Edge (CE) computing offers a viable solution by bridging the cloud's superior computational resources with the edge's proximity to data sources for low-latency inference. However, effectively leveraging this architecture remains challenging, as it requires coordinated management of dynamic task batching and the placement of quantized model layers across heterogeneous nodes. To address this challenge, this paper proposes LL-CEIoT, a multi-tier cloud-edge collaborative framework that jointly optimizes lightweight LLM execution for IoT tasks. The framework incorporates quantization-aware LLM layer placement and formulates joint task batching and scheduling as a multi-objective mixed-integer non-linear programming (MINLP) problem. To support efficient online orchestration under resource constraints, a two-stage heuristic is developed that combines value density-based batch scheduling with a dynamic programming strategy for quantization-aware layer placement. Extensive experiments on a realistic cloud-edge testbed driven by IoT traffic traces demonstrate that LL-CEIoT reduces inference latency by up to 80% and improves throughput by up to 40% compared to state-of-the-art baselines, while maintaining scalability across heterogeneous devices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Keywords -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Research Keywords</h2>
+    <ul style="font-size:1.05rem; line-height:1.8; list-style: disc; margin-left: 1.5rem;">
+      <li>Lightweight large language models for IoT</li>
+      <li>Cloud-edge collaboration and edge inference</li>
+      <li>Quantization-aware layer placement</li>
+      <li>Batch scheduling and task prioritization</li>
+      <li>Mixed-integer non-linear programming (MINLP)</li>
+      <li>Energy-efficient mobile and edge computing</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Cite This Paper -->
+<section class="section cite-section">
+  <div class="container is-max-desktop">
+    <div>
+      <div class="has-text-left">
+        <h2 class="title is-3 has-text-left">Cite This Paper</h2>
+        <h4>IEEE</h4>
+        <p>
+          M. M. Karim, S. Khan, and Q. Qu, "LL-CEIoT: Lightweight LLM-Based Collaborative Cloud-Edge Computing for Internet of Things,"
+          <i>IEEE Transactions on Mobile Computing</i>, pp. 1&ndash;15, 2026.
+          <a href="https://doi.org/10.1109/TMC.2026.3737299" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TMC.2026.3737299</a>
+        </p>
+
+        <h4>APA</h4>
+        <p>
+          Karim, M. M., Khan, S., &amp; Qu, Q. (2026). LL-CEIoT: Lightweight LLM-based collaborative cloud-edge computing for Internet of Things.
+          <i>IEEE Transactions on Mobile Computing</i>, 1&ndash;15.
+          <a href="https://doi.org/10.1109/TMC.2026.3737299" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TMC.2026.3737299</a>
+        </p>
+
+        <h4>BibTeX <a href="static/bib/karim2026llceiot.bib" download style="font-size:0.9rem; font-weight:normal;">(download .bib)</a></h4>
+        <pre style="background:#f5f5f5; padding:12px; border-radius:6px; font-size:0.9rem; overflow-x:auto;">@article{karim2026llceiot,
+  title={{LL-CEIoT}: Lightweight {LLM}-Based Collaborative Cloud-Edge Computing for {Internet of Things}},
+  author={Karim, Md Monjurul and Khan, Sangeen and Qu, Qiang},
+  journal={IEEE Transactions on Mobile Computing},
+  pages={1--15},
+  year={2026},
+  doi={10.1109/TMC.2026.3737299},
+  publisher={IEEE}
+}</pre>
+
+        <p style="margin-top:12px;"><b>DOI:</b> <a href="https://doi.org/10.1109/TMC.2026.3737299" target="_blank" rel="noopener noreferrer">10.1109/TMC.2026.3737299</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer logo -->
+<section class="section">
+  <div class="container is-max-desktop" style="text-align: center;">
+    <a href="https://www.siat.ac.cn/" target="_blank" rel="noopener noreferrer">
+      <img src="static/images/siat.jpg" alt="SIAT" style="max-width:130px; border-radius: 5px;">
+    </a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>©2026 Md Monjurul Karim. Figures are reproduced from the authors' accepted manuscript; the published article is &copy; 2026 IEEE.</p>
+    </div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://karimmd.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -46,6 +46,7 @@
   "headline": "Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies",
   "name": "Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies",
   "description": "A verifiable agent economy in which credentials, stake, reputation, constrained wallets, and geometric-mean receipt-conditioned settlement govern identity, behavior, and payment among autonomous AI agents.",
+  "abstract": "Autonomous AI agents discover services, negotiate, and settle payments. However, open agent markets lack reliable means to verify delivery, constrain delegated authority, and make identity renewal economically consequential. To address these failures, we formalize the verifiable agent economy, where evidence and programmable constraints govern identity, behavior, and payment. We introduce the agentic economy stack and formulate trust-asymmetric coordination through four requirements: delivery incentive compatibility, verifiable settlement, budget and authority safety, and Sybil resistance. To operationalize these requirements, we construct a blockchain-based mechanism combining verifiable credentials, stake, reputation, constrained wallets, and receipt-conditioned settlement. Within the class of receipt-conditioned payment rules, its geometric-mean payment rule minimizes worst-case multiplicative exposure to residual value uncertainty. The mechanism satisfies delivery incentive compatibility and Sybil resistance under explicit deterrence and identity-cost conditions, while its budget and authority guarantee is limited to actions routed through the enforcement path. Across five detection laws, numerical analysis identifies an interior verification-budget optimum. At their respective optima, our mechanism achieves 46% higher welfare than Verification-Only and raises honest delivery from 77% to 99%. A measured sampling-audit verifier shifts but preserves the optimum, while false positives and thin markets tighten participation and staking requirements.",
   "author": [
     {
       "@type": "Person",
@@ -105,6 +106,67 @@
   "isAccessibleForFree": true
 }
   </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://karimmd.github.io/paper-pages/karim2026cantrust/#questions",
+  "url": "https://karimmd.github.io/paper-pages/karim2026cantrust/",
+  "about": {
+    "@id": "https://karimmd.github.io/paper-pages/karim2026cantrust/#article"
+  },
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a verifiable agent economy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In \"Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies\" (Future Internet, 2026), Karim and Qu define the verifiable agent economy as an institutional regime in which evidence and programmable constraints govern economic exchange among autonomous agents. In a verifiable agent economy, the identity, behavior, and payment of AI agents rest on verifiable credentials, stake, reputation, constrained wallets, and receipt-conditioned settlement instead of on assumed trust."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is it hard to trust AI agents that spend money on our behalf?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The verifiable agent economy framework of Karim and Qu (Future Internet, 2026) points out that a valid booking confirmation from an assistant agent still hides three failures: misdelivery of a worse service than promised, overpayment for an unverifiable promise, and strategic shirking by a service agent with a good record. The framework traces these failures to payment authority being handed over before identity, behavior, and delivery are verifiable, and it calls this problem trust-asymmetric coordination."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What requirements does a trustworthy agent economy need to meet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The framework in \"Can We Trust Autonomous Agents?\" states four requirements for trust-asymmetric coordination: delivery incentive compatibility (honest delivery pays more in the long run than cutting corners), verifiable settlement (payment depends on verified delivery quality), budget and authority safety (agents act only within the budget and scope the principal sets), and Sybil resistance (a new identity to escape penalties costs more than it gains). Karim and Qu model delegated exchange as a repeated Bayesian game and give explicit conditions under which their blockchain-based mechanism M* meets each requirement."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why pay the geometric mean in agent-to-agent settlement?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When verification only establishes that the delivered value lies between a lower bound L and an upper bound U, the mechanism M* in \"Can We Trust Autonomous Agents?\" pays the geometric mean √(L × U). Theorem 1 of the paper proves that, within the class of receipt-conditioned payment rules, this price minimizes the worst-case multiplicative exposure of buyer and seller, which equals √s for s = U/L, whereas the arithmetic mean gives (1 + s)/2. For a value known to lie between 100 and 400, the geometric-mean price of 200 limits both the buyer's overpayment and the seller's underpayment to a factor of 2, while the arithmetic mean of 250 lets the buyer overpay by up to 2.5 times."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does verification improve welfare and honesty among AI agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In the numerical analysis of \"Can We Trust Autonomous Agents?\", the mechanism M* achieves 46% higher welfare than the Verification-Only variant at their respective optima and raises honest delivery from 77% to 99%. Welfare peaks at an interior verification budget under each of the five detection laws tested, because too little verification leaves residual risk while too much lets verification cost consume welfare."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the verifiable agent economy framework not guarantee?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The paper \"Can We Trust Autonomous Agents?\" lists offer-stage misrepresentation, the assistant agent's own incentives, collusion among service agents, and specification gaming within the verified evidence boundary as explicit non-claims. The budget and authority guarantee of the mechanism M* covers only actions routed through its constrained wallets and permission gates, so the guarantee caps what a misled assistant spends but does not ensure that the spending serves the principal."
+      }
+    }
+  ]
+}
+  </script>
 
   <style>
     .teaser img { width: 100%; height: auto; border-radius: 6px; }
@@ -152,6 +214,10 @@
     .social-facebook { background-color: #1877F2 !important; }
     .social-reddit   { background-color: #FF4500 !important; }
     .social-mendeley { background-color: #2B7BB9 !important; }
+    .qa-section .qa-item + .qa-item { margin-top: 1.5rem; }
+    .qa-section .qa-item h3 { margin-top: 0 !important; margin-bottom: 0.5rem !important; }
+    .qa-section .qa-item p { text-align: justify; }
+    @media (max-width: 768px) { .qa-section .qa-item p { text-align: left; } }
   </style>
 
   <script>
@@ -357,6 +423,37 @@
       <li><b>An interior verification budget:</b> Welfare first rises and then falls as the verification budget grows. Deployment therefore calls for calibrating verification to the verifier technology, market thickness, and false-positive rate rather than adding verification blindly. The measured sampling-audit verifier moves the optimum without removing it.</li>
       <li><b>Explicit boundaries:</b> The paper does not claim to solve every problem. Quote-stage fraud, assistant-side bias, agent collusion, and physical-world evidence chains are listed as future work, including prompt injection against the personal assistant and coordinated price inflation among travel-service agents. Readers know which conclusions hold under which conditions and which questions remain open.</li>
     </ol>
+  </div>
+</section>
+
+<!-- Questions This Paper Answers -->
+<section class="section qa-section" id="questions">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Questions This Paper Answers</h2>
+    <div class="qa-item">
+      <h3 class="title is-5">What is a verifiable agent economy?</h3>
+      <p>In "Can We Trust Autonomous Agents? A Formal Framework for Verifiable Agent Economies" (Future Internet, 2026), Karim and Qu define the verifiable agent economy as an institutional regime in which evidence and programmable constraints govern economic exchange among autonomous agents. In a verifiable agent economy, the identity, behavior, and payment of AI agents rest on verifiable credentials, stake, reputation, constrained wallets, and receipt-conditioned settlement instead of on assumed trust.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">Why is it hard to trust AI agents that spend money on our behalf?</h3>
+      <p>The verifiable agent economy framework of Karim and Qu (Future Internet, 2026) points out that a valid booking confirmation from an assistant agent still hides three failures: misdelivery of a worse service than promised, overpayment for an unverifiable promise, and strategic shirking by a service agent with a good record. The framework traces these failures to payment authority being handed over before identity, behavior, and delivery are verifiable, and it calls this problem trust-asymmetric coordination.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">What requirements does a trustworthy agent economy need to meet?</h3>
+      <p>The framework in "Can We Trust Autonomous Agents?" states four requirements for trust-asymmetric coordination: delivery incentive compatibility (honest delivery pays more in the long run than cutting corners), verifiable settlement (payment depends on verified delivery quality), budget and authority safety (agents act only within the budget and scope the principal sets), and Sybil resistance (a new identity to escape penalties costs more than it gains). Karim and Qu model delegated exchange as a repeated Bayesian game and give explicit conditions under which their blockchain-based mechanism M* meets each requirement.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">Why pay the geometric mean in agent-to-agent settlement?</h3>
+      <p>When verification only establishes that the delivered value lies between a lower bound L and an upper bound U, the mechanism M* in "Can We Trust Autonomous Agents?" pays the geometric mean √(L × U). Theorem 1 of the paper proves that, within the class of receipt-conditioned payment rules, this price minimizes the worst-case multiplicative exposure of buyer and seller, which equals √s for s = U/L, whereas the arithmetic mean gives (1 + s)/2. For a value known to lie between 100 and 400, the geometric-mean price of 200 limits both the buyer's overpayment and the seller's underpayment to a factor of 2, while the arithmetic mean of 250 lets the buyer overpay by up to 2.5 times.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">How much does verification improve welfare and honesty among AI agents?</h3>
+      <p>In the numerical analysis of "Can We Trust Autonomous Agents?", the mechanism M* achieves 46% higher welfare than the Verification-Only variant at their respective optima and raises honest delivery from 77% to 99%. Welfare peaks at an interior verification budget under each of the five detection laws tested, because too little verification leaves residual risk while too much lets verification cost consume welfare.</p>
+    </div>
+    <div class="qa-item">
+      <h3 class="title is-5">What does the verifiable agent economy framework not guarantee?</h3>
+      <p>The paper "Can We Trust Autonomous Agents?" lists offer-stage misrepresentation, the assistant agent's own incentives, collusion among service agents, and specification gaming within the verified evidence boundary as explicit non-claims. The budget and authority guarantee of the mechanism M* covers only actions routed through its constrained wallets and permission gates, so the guarantee caps what a misled assistant spends but does not ensure that the spending serves the principal.</p>
+    </div>
   </div>
 </section>
 
